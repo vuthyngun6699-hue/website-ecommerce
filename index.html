@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechPhone Shop</title>
+  <link href="./assets/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: #0a0a0a;
+      color: #eaeaea;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* Navbar Glow */
+    .navbar-brand {
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #fff !important;
+      text-shadow: 0 0 10px #8a2be2;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: radial-gradient(circle at top, #111, #000);
+    }
+
+    /* Cards */
+    .card {
+      background: #111;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: 0.4s ease;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 0 20px rgba(138, 43, 226, 0.6);
+    }
+
+    /* Buttons Glow */
+    .btn-primary {
+      background: #8a2be2;
+      border: none;
+      box-shadow: 0 0 10px #8a2be2;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: #6a1bbd;
+      box-shadow: 0 0 20px #8a2be2, 0 0 40px #8a2be2;
+    }
+
+    /* Cart Button Glow */
+    .btn-outline-light {
+      border-color: #8a2be2;
+      color: #fff;
+    }
+
+    .btn-outline-light:hover {
+      background: #8a2be2;
+      box-shadow: 0 0 15px #8a2be2;
+    }
+
+    /* Text Colors */
+    .text-primary {
+      color: #bb86fc !important;
+    }
+
+    /* Footer */
+    .footer {
+      background: #000;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Toast Glow */
+    .toast {
+      background: #111;
+      color: #fff;
+      border: 1px solid #8a2be2;
+      box-shadow: 0 0 15px #8a2be2;
+    }
+
+    @keyframes pulseGlow {
+      0% {
+        box-shadow: 0 0 5px #8a2be2;
+      }
+
+      50% {
+        box-shadow: 0 0 20px #8a2be2;
+      }
+
+      100% {
+        box-shadow: 0 0 5px #8a2be2;
+      }
+    }
+
+    .btn-primary {
+      animation: pulseGlow 2s infinite;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#"><i class="bi bi-phone-fill me-2"></i>TechPhone</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#phones">Phones</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Support</a></li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-outline-light position-relative" href="#" data-bs-toggle="modal" data-bs-target="#cartModal">
+              <i class="bi bi-cart3"></i> Cart
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCount">
+                0
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-section text-white text-center py-5">
+    <div class="container py-5">
+      <h1 class="display-4 fw-bold mb-3">Upgrade Your Mobile Experience</h1>
+      <p class="lead mb-4">Discover flagship, midrange, and budget smartphones. Free shipping & 2-year warranty on all devices.</p>
+      <a href="#phones" class="btn btn-primary btn-lg px-4 fw-semibold">Shop Collection</a>
+    </div>
+  </header>
+
+  <section id="phones" class="py-5 bg-dark">
+    <div class="container">
+      <h2 class="text-center mb-2 fw-bold">Latest Phones</h2>
+      <p class="text-center text-muted mb-5">Choose your perfect device by type & budget</p>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm">
+            <img src="./assets/images/category/phone1.jpg" class="card-img-top" alt="Flagship Phone">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Flagship Pro X</h5>
+              <p class="card-text text-muted mb-2"><strong>Type:</strong> Premium Flagship | 256GB | 5G</p>
+              <p class="card-text text-muted mb-3"><i class="bi bi-battery-charging me-1"></i>5000mAh | <i class="bi bi-display me-1"></i>6.7" AMOLED</p>
+              <h4 class="text-primary fw-bold mb-3">$999.00</h4>
+              <button class="btn btn-primary mt-auto add-to-cart" data-name="Flagship Pro X" data-price="999" data-img="./assets/images/category/phone1.jpg">
+                <i class="bi bi-cart-plus me-2"></i>Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm">
+            <img src="./assets/images/category/phone2.jpg" class="card-img-top" alt="Midrange Phone">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Midrange Plus 12</h5>
+              <p class="card-text text-muted mb-2"><strong>Type:</strong> Midrange | 128GB | 5G</p>
+              <p class="card-text text-muted mb-3"><i class="bi bi-battery-charging me-1"></i>4800mAh | <i class="bi bi-display me-1"></i>6.5" OLED</p>
+              <h4 class="text-primary fw-bold mb-3">$599.00</h4>
+              <button class="btn btn-primary mt-auto add-to-cart" data-name="Midrange Plus 12" data-price="599" data-img="./assets/images/category/phone2.jpg">
+                <i class="bi bi-cart-plus me-2"></i>Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm">
+            <img src="./assets/images/category/phone3.jpeg" class="card-img-top" alt="Budget Phone">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Budget Lite SE</h5>
+              <p class="card-text text-muted mb-2"><strong>Type:</strong> Budget | 64GB | 4G LTE</p>
+              <p class="card-text text-muted mb-3"><i class="bi bi-battery-charging me-1"></i>6000mAh | <i class="bi bi-display me-1"></i>6.2" IPS</p>
+              <h4 class="text-primary fw-bold mb-3">$299.00</h4>
+              <button class="btn btn-primary mt-auto add-to-cart" data-name="Budget Lite SE" data-price="299" data-img="./assets/images/category/phone3.jpeg">
+                <i class="bi bi-cart-plus me-2"></i>Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer bg-dark text-white py-4 mt-auto">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-phone-fill me-2"></i>TechPhone</h5>
+          <p class="small text-secondary">Your trusted destination for the latest smartphones, accessories, and expert tech support.</p>
+        </div>
+        <div class="col-md-4">
+          <h5 class="fw-bold mb-3">Quick Links</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Home</a></li>
+            <li class="mb-2"><a href="#phones" class="text-white text-decoration-none">Phones</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Warranty & Returns</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Contact Support</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5 class="fw-bold mb-3">Stay Updated</h5>
+          <div class="input-group mb-3">
+            <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email">
+            <button class="btn btn-primary" type="button">Subscribe</button>
+          </div>
+          <p class="small text-secondary mb-0">&copy; 2026 TechPhone Shop. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="cartToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <i class="bi bi-cart-check-fill text-success me-2"></i>
+        <strong class="me-auto">Cart Updated</strong>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body" id="toastMessage">Item added to cart!</div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="cartModal">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content bg-dark text-white">
+
+        <div class="modal-header border-0">
+          <h5 class="modal-title">🛒 Your Cart</h5>
+          <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body" id="cartItems"></div>
+
+        <div class="modal-footer border-0">
+          <h5 class="me-auto">Total: $<span id="cartTotal">0</span></h5>
+          <button class="btn btn-danger" id="clearCart">Cancel</button>
+          <button class="btn btn-primary" id="orderBtn">Order</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+      const cartCountEl = document.getElementById('cartCount');
+      const cartItemsEl = document.getElementById('cartItems');
+      const cartTotalEl = document.getElementById('cartTotal');
+
+      function updateCartCount() {
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        cartCountEl.textContent = totalQty;
+      }
+
+      function saveCart() {
+        localStorage.setItem('cart', JSON.stringify(cart));
+      }
+
+      function renderCart() {
+        cartItemsEl.innerHTML = '';
+        let total = 0;
+
+        cart.forEach((item, index) => {
+          total += item.price * item.qty;
+
+          cartItemsEl.innerHTML += `
+            <div class="d-flex align-items-center mb-3 p-2 border-bottom">
+              <img src="${item.img}" width="70" class="rounded me-3" alt="${item.name}">
+              
+              <div class="flex-grow-1">
+                <h6>${item.name}</h6>
+                <small>$${item.price.toFixed(2)}</small>
+              </div>
+
+              <div class="d-flex align-items-center">
+                <button class="btn btn-sm btn-outline-light me-2" onclick="changeQty(${index}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="btn btn-sm btn-outline-light ms-2" onclick="changeQty(${index}, 1)">+</button>
+              </div>
+
+              <strong class="ms-3">$${(item.price * item.qty).toFixed(2)}</strong>
+            </div>
+          `;
+        });
+
+        cartTotalEl.textContent = total.toFixed(2);
+        saveCart();
+        updateCartCount();
+      }
+
+      window.changeQty = function (index, change) {
+        cart[index].qty += change;
+
+        if (cart[index].qty <= 0) {
+          cart.splice(index, 1);
+        }
+
+        renderCart();
+      }
+
+      // ADD TO CART
+      document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const name = btn.dataset.name;
+          const price = parseFloat(btn.dataset.price);
+          const img = btn.dataset.img;
+
+          const existing = cart.find(item => item.name === name);
+
+          if (existing) {
+            existing.qty++;
+          } else {
+            cart.push({ name, price, img, qty: 1 });
+          }
+
+          renderCart();
+
+          // Toast Notification
+          const toastElement = document.getElementById('cartToast');
+          const toast = new bootstrap.Toast(toastElement);
+          document.getElementById('toastMessage').textContent = name + " added!";
+          toast.show();
+        });
+      });
+
+      // CLEAR CART
+      document.getElementById('clearCart').addEventListener('click', () => {
+        cart = [];
+        renderCart();
+      });
+
+      // ORDER
+      document.getElementById('orderBtn').addEventListener('click', () => {
+        if (cart.length === 0) {
+          alert("Cart is empty!");
+          return;
+        }
+
+        alert("✅ Order placed successfully!");
+
+        cart = [];
+        renderCart();
+
+        const modal = bootstrap.Modal.getInstance(document.getElementById('cartModal'));
+        if (modal) {
+          modal.hide();
+        }
+      });
+
+      // Initial Render
+      renderCart();
+    });
+  </script>
+</body>
+
+</html>
